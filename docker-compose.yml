@@ -1,0 +1,30 @@
+services:
+  platinum:
+    image: ghcr.io/platinum-media-server/server:1
+    container_name: platinum
+    # Host networking lets Platinum find HDHomeRun antenna tuners on your network.
+    # Without a tuner you can remove this line and use the two "ports" lines instead.
+    network_mode: host
+    # ports:
+    #   - "8420:8420"
+    environment:
+      - TZ=America/New_York
+    volumes:
+      # Platinum's own data: accounts, settings, artwork and recordings. Back this folder up.
+      - ./config:/config
+      # Your media. Change the part before the first colon. ":ro" means Platinum can't change your files.
+      - /path/to/movies:/media/movies:ro
+      - /path/to/tv:/media/tv:ro
+      # Temporary video files, kept in memory.
+      - type: tmpfs
+        target: /transcode
+    # Intel or AMD graphics card, for faster video conversion:
+    # devices:
+    #   - /dev/dri:/dev/dri
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

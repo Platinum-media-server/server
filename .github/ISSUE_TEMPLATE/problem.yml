@@ -1,0 +1,31 @@
+name: Something isn't working
+description: Report a problem with Platinum Media Server
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this. Leave out passwords, playlist links, provider logins and your home's public address.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Platinum version
+      description: Shown in Settings, under Server status
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Where does it run?
+      placeholder: "For example: Debian 13 on an Intel N100 mini PC"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Messages from the server
+      description: From "docker compose logs --tail 100 platinum". Check for private information first.
+      render: text

@@ -1,0 +1,20 @@
+# A version tag creates the release page, with that version's part of CHANGELOG.md.
+name: Release
+on:
+  push:
+    tags: ["*.*.*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          awk -v v="## $VERSION" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+          grep -q . notes.md
+          printf '\n**Install or update:** see the [guide](https://github.com/%s#install).\n' "$GITHUB_REPOSITORY" >> notes.md
+          gh release create "$VERSION" --title "Platinum Media Server $VERSION" --notes-file notes.md
